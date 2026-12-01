@@ -1,0 +1,15 @@
+//- Plantilla COMÚN para /about, /location y /mission.
+//- Cada ruta le pasa datos distintos (title, image, paragraphs, list).
+extends layout
+
+block content
+  article.page
+    img.page__img(src=image, alt=title)
+    div
+      h1= title
+      each paragraph in paragraphs
+        p= paragraph
+      if list && list.length
+        ul.page__list
+          each item in list
+            li= item

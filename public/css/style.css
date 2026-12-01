@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+
+:root {
+  --green: #2f7d4a;
+  --green-light: #e8f3ec;
+  --text: #22302a;
+  --muted: #5c6b63;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: #fafcfb;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+
+/* ---- Header ---- */
+.header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0.75rem 1.5rem; background: var(--green);
+}
+.logo { display: flex; align-items: center; gap: 0.5rem; color: #fff; font-weight: 700; text-decoration: none; }
+.logo img { width: 36px; height: 36px; }
+.header ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.header a:not(.logo) { color: #fff; text-decoration: none; padding: 0.4rem 0.7rem; border-radius: 6px; }
+.header a:not(.logo):hover, .header a.active { background: rgb(255 255 255 / 0.2); }
+
+/* ---- Home / 404 ---- */
+.hero { text-align: center; padding: 2rem 0; }
+.hero h1 { font-size: 2.4rem; margin: 0; color: var(--green); }
+.slogan { color: var(--muted); font-size: 1.2rem; }
+.hero__img { width: 180px; margin: 1.5rem auto; display: block; }
+
+.btn {
+  display: inline-block; padding: 0.65rem 1.3rem; border: none; border-radius: 8px;
+  background: var(--green); color: #fff; font-size: 1rem; text-decoration: none; cursor: pointer;
+  transition: transform 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+/* ---- Plantilla común ---- */
+.page { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; align-items: start; }
+.page__img { width: 100%; background: var(--green-light); border-radius: 12px; padding: 1rem; }
+.page__list li { margin-bottom: 0.3rem; }
+@media (max-width: 600px) { .page { grid-template-columns: 1fr; } .page__img { max-width: 200px; } }
+
+/* ---- Contacto ---- */
+.contact-form { display: flex; flex-direction: column; gap: 0.4rem; max-width: 480px; }
+.contact-form input, .contact-form textarea {
+  padding: 0.6rem; border: 1px solid #c8d4cd; border-radius: 6px; font: inherit; margin-bottom: 0.6rem;
+}
+.contact-form button { align-self: flex-start; }
+.alert { padding: 0.75rem 1rem; border-radius: 8px; }
+.alert--ok { background: var(--green-light); color: var(--green); }
+.alert--error { background: #fdecec; color: #b42318; }
+
+/* Efecto: aparece al cargar (lo activa public/js/main.js) */
+.fade { opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
+.fade.visible { opacity: 1; transform: none; }
+
+.footer { text-align: center; padding: 1rem; color: var(--muted); border-top: 1px solid #e3ebe6; }

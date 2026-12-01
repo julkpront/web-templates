@@ -1,0 +1,17 @@
+{
+  "name": "01-web-templates",
+  "version": "1.0.0",
+  "description": "Web clásica con Express + Pug (SSR, MVC)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pug": "^3.0.4"
+  },
+  "private": true,
+  "type": "commonjs"
+}

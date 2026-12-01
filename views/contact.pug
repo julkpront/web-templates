@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h1 Contacto
+  if success
+    p.alert.alert--ok= success
+  if error
+    p.alert.alert--error= error
+  form.contact-form(action="/contact", method="POST")
+    label(for="name") Nombre
+    input#name(type="text", name="name", value=form ? form.name : '', required)
+    label(for="email") Email
+    input#email(type="email", name="email", value=form ? form.email : '', required)
+    label(for="message") Mensaje
+    textarea#message(name="message", rows="5", required)= form ? form.message : ''
+    button.btn(type="submit") Enviar
